@@ -24,6 +24,7 @@ jobs:
           sed -i 's#</manifest>#<uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/><uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/></manifest>#' android/app/src/main/AndroidManifest.xml
           mkdir assets && cp icon.png assets/logo.png && npx -y @capacitor/assets@3 generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000'
           mkdir -p ~/.android && cp debug.keystore ~/.android/
+          python3 setup.py
       - name: Собрать APK
         run: cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v6
