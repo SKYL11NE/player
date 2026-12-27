@@ -104,11 +104,11 @@ body{transition:background-color .4s,color .4s}
 <input type="range" id="seek" max="1000" value="0"><div class="fh"><small id="t1">0:00</small><small id="t2">0:00</small></div>
 <div id="ctl" class="glass"></div></section>
 <dialog id="dlg" class="glass"></dialog>
-<input type="file" id="file" accept="audio/*" multiple hidden>
-<script>
-const $=id=>document.getElementById(id),au=new Audio();
-const get=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(e){return d}},put=(k,v)=>localStorage[k]=JSON.stringify(v);
-let S=get('s',{t:'black',l:'ru',eq:[0,0,0,0,0],sh:0,rp:0}),PL=get('pl',{}),T=[],Q=[],cur=null,page='home',tab='',q='',db,ac,F=[];
+< input  type = "file"  id = "file"  accept = "audio/*"  multiple  hidden >
+<script>​​
+const  $ = id = > document.getElementById ( id ) , au = new Audio ( ) ;​ 
+const  get = ( k , d ) = > { try { return  JSON.parse ( localStorage [ k ] ) } catch ( e ) { return d } } , put = ( k , v ) = > localStorage [ k ] = JSON.stringify ( v ) ;​​ 
+let  S = get ( 's' , { t : 'black' , l : 'ru' , eq : [ 0 , 0 , 0 , 0 , 0 ] , sh : 0 , rp : 0 } ) , PL = get ( 'pl' , { } ) , T = [ ] , Q = [ ] , cur = null , page = 'home' , tab = '' , q = '' , db , ac , F = [ ] ;
 const D={home:['Главная','Home'],lib:['Медиатека','Library'],set:['Настройки','Settings'],m:['Доброе утро!','Good morning!'],d:['Добрый день!','Good afternoon!'],e:['Добрый вечер!','Good evening!'],n:['Доброй ночи!','Good night!'],add:['＋ Добавить музыку','＋ Add music'],empty:['Здесь пока пусто','Nothing here yet'],recent:['Недавние','Recent'],fav:['Избранное','Favorites'],top:['Топ','Top'],lists:['Плейлисты','Playlists'],new:['＋ Плейлист','＋ Playlist'],name:['Название','Title'],artist:['Исполнитель','Artist'],cover:['Обложка','Cover'],save:['Сохранить','Save'],cancel:['Отмена','Cancel'],edit:['Изменить','Edit'],toList:['В плейлист','Add to playlist'],find:['Ищу текст…','Searching lyrics…'],no:['Текст не найден','No lyrics found'],theme:['Тема','Theme'],lang:['Язык','Language'],eq:['Эквалайзер','Equalizer'],scan:['Найти всю музыку','Find all music'],wait:['Добавляю','Adding'],deny:['Нет доступа к музыке','No access to music'],base:['Основные','Basic'],extra:['Дополнительные','Extra'],search:['Поиск','Search'],wave:['Моя волна','My wave'],listened:['Недавно слушали','Recently played'],history:['Вся история','History'],all:['Все треки','All tracks'],artists:['Исполнители','Artists'],ph:['Трек или исполнитель','Track or artist'],from:['Сейчас играет из','Playing from'],black:['Тёмная','Dark'],white:['Светлая','Light'],blue:['Синяя','Blue'],sky:['Голубая','Light blue'],red:['Красная','Red'],orange:['Оранжевая','Orange'],un:['Неизвестный исполнитель','Unknown artist']};
 const L=k=>D[k][S.l==='en'?1:0];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
