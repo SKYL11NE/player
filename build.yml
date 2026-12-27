@@ -1,0 +1,28 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Создать Android-проект
+        run: |
+          mkdir www && cp index.html www/
+          npm init -y
+          npm install @capacitor/core@8 @capacitor/android@8
+          npm install -D @capacitor/cli@8
+          echo '{"appId":"com.kaplya.player","appName":"Капля","webDir":"www"}' > capacitor.config.json
+          npx cap add android
+      - name: Собрать APK
+        run: cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v6
+        with:
+          name: kaplya-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
