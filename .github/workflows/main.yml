@@ -20,6 +20,7 @@ jobs:
           npm install -D @capacitor/cli@8
           echo '{"appId":"com.skyline.player","appName":"Skyline Player","webDir":"www"}' > capacitor.config.json
           npx cap add android
+          mkdir assets && cp icon.png assets/logo.png && npx -y @capacitor/assets@3 generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000'
       - name: Собрать APK
         run: cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v6
